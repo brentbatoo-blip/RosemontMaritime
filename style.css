@@ -1,0 +1,536 @@
+/* ============================================================
+   ROSEMONT HILLS MONTESSORI COLLEGE — Maritime SHS Page
+   Theme: Deep teal-navy + gold anchors + bold nautical design
+   ============================================================ */
+
+/* ---------- CSS VARIABLES ---------- */
+:root {
+  --navy:       #0b1f3a;
+  --navy-mid:   #0d2d4e;
+  --teal:       #0e7490;
+  --teal-light: #22c0d6;
+  --gold:       #f5c518;
+  --gold-dark:  #c9a00e;
+  --white:      #f0f8ff;
+  --offwhite:   #d6eaf8;
+  --text-light: #b8d8ee;
+  --card-bg:    rgba(13, 45, 78, 0.85);
+  --radius:     12px;
+  --shadow:     0 8px 32px rgba(0,0,0,0.45);
+}
+
+/* ---------- RESET & BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  background-color: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  position: relative;
+  min-height: 420px;
+  background:
+    linear-gradient(160deg, rgba(11,31,58,0.88) 0%, rgba(14,116,144,0.72) 100%),
+    url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 80px 24px 100px;
+}
+
+/* Fallback solid gradient in case external image fails */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0b1f3a 0%, #0e7490 60%, #0b1f3a 100%);
+  z-index: 0;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(14,116,144,0.35) 0%, transparent 70%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 38px,
+      rgba(245,197,24,0.04) 38px,
+      rgba(245,197,24,0.04) 40px
+    );
+  z-index: 1;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero__logo-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.hero__logo-badge {
+  font-size: 3rem;
+  background: var(--gold);
+  color: var(--navy);
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 24px rgba(245,197,24,0.6);
+  animation: pulse-badge 3s ease-in-out infinite;
+}
+
+@keyframes pulse-badge {
+  0%, 100% { box-shadow: 0 0 24px rgba(245,197,24,0.6); }
+  50%       { box-shadow: 0 0 48px rgba(245,197,24,0.9); }
+}
+
+.hero__school-name {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.hero__school-name span {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 2.6rem;
+  line-height: 1.0;
+  color: var(--gold);
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+  letter-spacing: 2px;
+}
+
+.hero__announcement {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--teal-light);
+  margin-bottom: 10px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.3s forwards;
+}
+
+.hero__year {
+  font-family: 'Bebas Neue', cursive;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  color: var(--white);
+  letter-spacing: 4px;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  line-height: 1;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.5s forwards;
+}
+
+.hero__tagline-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(245,197,24,0.12);
+  border: 1px solid rgba(245,197,24,0.4);
+  border-radius: 40px;
+  padding: 10px 24px;
+  font-family: 'Lato', sans-serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--gold);
+  letter-spacing: 1px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.7s forwards;
+}
+
+.compass-icon { font-size: 1.1rem; }
+
+/* Wave Decorations */
+.waves-top, .waves-bottom {
+  position: absolute;
+  left: 0; right: 0;
+  height: 60px;
+  background: var(--navy);
+  z-index: 2;
+}
+.waves-top  { top: 0;    clip-path: ellipse(55% 100% at 50% 0%); }
+.waves-bottom { bottom: 0; clip-path: ellipse(55% 100% at 50% 100%); }
+
+/* ---------- TRACK BANNER ---------- */
+.track-banner {
+  background: linear-gradient(90deg, var(--navy-mid), var(--teal), var(--navy-mid));
+  padding: 24px 0;
+  border-top: 3px solid var(--gold);
+  border-bottom: 3px solid var(--gold);
+  text-align: center;
+}
+
+.track-banner__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.track-banner__label {
+  font-family: 'Bebas Neue', cursive;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: 4px;
+  color: var(--white);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+
+.track-banner__sub {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ---------- MARITIME SECTION ---------- */
+.maritime-section {
+  padding: 70px 0 60px;
+  background: var(--navy);
+  position: relative;
+}
+
+.maritime-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(14,116,144,0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.maritime-section__header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 48px;
+}
+
+.anchor-icon { font-size: 1.8rem; color: var(--gold); }
+
+.maritime-section__title {
+  font-family: 'Bebas Neue', cursive;
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  letter-spacing: 12px;
+  color: var(--teal-light);
+  text-shadow: 0 0 30px rgba(34,192,214,0.5);
+  position: relative;
+}
+
+.maritime-section__title::after {
+  content: '';
+  display: block;
+  height: 3px;
+  width: 60%;
+  margin: 6px auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  border-radius: 2px;
+}
+
+/* ---------- COURSES GRID ---------- */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+.course-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(34,192,214,0.25);
+  border-radius: var(--radius);
+  padding: 36px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+
+.course-card__img-wrap {
+  margin: -36px -28px 20px -28px;
+  overflow: hidden;
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(14,116,144,0.4);
+  border-color: var(--gold);
+}
+
+.course-card:hover .course-card__glow {
+  opacity: 1;
+}
+
+.course-card__glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(245,197,24,0.08), rgba(34,192,214,0.08));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.course-card__icon {
+  font-size: 2.8rem;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.course-card__title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+
+.course-card__subtitle {
+  font-size: 0.9rem;
+  color: var(--teal-light);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.course-card__badge {
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+.course-card__desc {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--offwhite);
+  opacity: 0.85;
+}
+
+/* ---------- SY HIGHLIGHT ---------- */
+.sy-highlight {
+  padding: 36px 0;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
+}
+
+.sy-highlight__inner {
+  display: flex;
+  justify-content: center;
+}
+
+.sy-highlight__bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.sy-highlight__label {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.sy-highlight__year {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 2.4rem;
+  letter-spacing: 5px;
+  color: var(--navy);
+}
+
+/* ---------- CONTACT SECTION ---------- */
+.contact-section {
+  padding: 70px 0 80px;
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%);
+  text-align: center;
+}
+
+.contact-section__heading {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 3rem;
+  letter-spacing: 6px;
+  color: var(--teal-light);
+  margin-bottom: 10px;
+}
+
+.contact-section__sub {
+  font-size: 1rem;
+  color: var(--text-light);
+  max-width: 480px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+}
+
+.contact-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 50px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(14,116,144,0.15);
+  border: 1px solid rgba(34,192,214,0.2);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  min-width: 200px;
+  text-align: left;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.contact-item:hover {
+  border-color: var(--gold);
+  background: rgba(245,197,24,0.07);
+}
+
+.contact-item__icon { font-size: 1.4rem; margin-top: 2px; }
+
+.contact-item p,
+.contact-item a {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--offwhite);
+}
+
+.contact-item a {
+  color: var(--teal-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+.contact-item a:hover { color: var(--gold); }
+
+/* ---------- CTA BUTTONS ---------- */
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 36px;
+  border-radius: 50px;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.08);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.btn:hover::after { opacity: 1; }
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(0,0,0,0.4);
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, #1877f2, #0d5dbf);
+  color: #fff;
+  border: 2px solid #4a9af0;
+  box-shadow: 0 4px 20px rgba(24,119,242,0.4);
+}
+
+.btn--secondary {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--navy);
+  border: 2px solid var(--gold);
+  box-shadow: 0 4px 20px rgba(245,197,24,0.4);
+}
+
+.btn__icon { font-size: 1.2rem; }
+
+/* ---------- FOOTER ---------- */
+.footer {
+  background: #060f1e;
+  border-top: 2px solid var(--gold);
+  padding: 30px 24px;
+  text-align: center;
+}
+
+.footer__tagline {
+  font-style: italic;
+  color: var(--gold);
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.footer__copy {
+  font-size: 0.78rem;
+  color: var(--text-light);
+  opacity: 0.6;
+}
+
+/* ---------- KEYFRAME ANIMATIONS ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 600px) {
+  .hero__school-name span { font-size: 1.9rem; }
+  .hero__logo-row { flex-direction: column; text-align: center; }
+  .hero__school-name { text-align: center; }
+  .track-banner__sub { font-size: 0.9rem; letter-spacing: 1px; }
+  .course-card { padding: 26px 20px; }
+  .cta-buttons { flex-direction: column; align-items: center; }
+  .btn { width: 100%; max-width: 320px; justify-content: center; }
+  .contact-grid { flex-direction: column; align-items: center; }
+  .contact-item { width: 100%; max-width: 360px; }
+}
